@@ -2,7 +2,8 @@
 
 ## Project Context
 
-This repository is the **single source of truth** for all reusable AI agent skills in the NORSAIN-AI ecosystem. It implements the complete **Agent Skill Lifecycle** (discover → create → test → govern → reuse → monitor → retire) as defined in `setup/04-SKILL-LIFECYCLE.md`.
+This repository is the **single source of truth** for all reusable AI agent skills in the NORSAIN-AI ecosystem.
+It implements the complete **Agent Skill Lifecycle** (discover → create → test → govern → reuse → monitor → retire) as defined in `setup/04-SKILL-LIFECYCLE.md`.
 
 Primary technology: Markdown (SKILL.md + docs) + optional Python. Environment: WSL2 + Git + Claude Code / Grok Build CLI agents.
 
