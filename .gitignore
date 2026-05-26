@@ -1,0 +1,89 @@
+# agent-skills .gitignore
+# Tailored for WSL2 + Python/Markdown skills + AI agent workflows
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+.conda/
+
+# IDE / Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Secrets & credentials (never commit)
+.env
+.env.local
+*.pem
+*.key
+secrets/
+private/
+*.token
+
+# Temporary / cache
+*.tmp
+*.log
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# WSL2 / Windows specific
+*.lnk
+*.url
+$RECYCLE.BIN/
+
+# Large model files / embeddings (if any)
+*.bin
+*.safetensors
+*.gguf
+models/
+embeddings/
+
+# Generated / build artifacts
+dist/
+build/
+out/
+*.whl
+
+# Agent-specific
+*.agent.log
+eval_results/
+benchmark_output/
