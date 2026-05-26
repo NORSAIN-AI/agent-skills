@@ -23,7 +23,7 @@ The repo's constraints make the choice clear: Markdown-first, GitHub-Actions-dri
 
 Adopt a two-layer evals architecture for every skill:
 
-1. **Functional eval layer: skillgrade.** Each skill ships an `eval.yaml at the skill root` colocated with its `SKILL.md`. CI runs `skillgrade --smoke` on every PR and `skillgrade --regression --ci --threshold=0.8` on push to main. Threshold below 0.8 fails the merge gate.
+1. **Functional eval layer: skillgrade.** Each skill ships an `eval.yaml` at the skill root, colocated with its `SKILL.md`. CI runs `skillgrade --smoke` on every PR and `skillgrade --regression --ci --threshold=0.8` on push to main. Threshold below 0.8 fails the merge gate.
 2. **Security eval layer: Promptfoo red-team.** Each skill that handles untrusted input (any skill consuming external data, MCP responses, or user-provided context) ships a `redteam.yaml` at the skill root. CI runs the Promptfoo red-team plugins relevant to that skill's threat surface (minimum: prompt-injection, jailbreak, indirect-prompt-injection-via-skill-file). The SkillAttack paper documents multi-turn adaptive probing; static single-pass tests are not sufficient.
 
 **Eval design rules** (sourced from Anthropic, "Demystifying Evals for AI Agents," 2026-01-09):

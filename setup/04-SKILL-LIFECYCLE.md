@@ -21,8 +21,8 @@ Defines the governed lifecycle every skill in this repository must follow. The l
 
 ### 2. Create
 
-- **Activities:** Copy [`../templates/SKILL.md.template`](../templates/SKILL.md.template) into `skills/<category>/<skill-name>/SKILL.md`. Fill in every required field. Author the procedural body using the structure that fits the skill type (ordered flow, step-by-step, decision tree, reference checklist). Write the README. Add representative `examples/`.
-- **Artifacts:** `SKILL.md`, `README.md`, `examples/`, possibly `scripts/`, `references/`, `assets/` per Agent Skills Open Standard directory conventions.
+- **Activities:** Copy [`../templates/SKILL.md.template`](../templates/SKILL.md.template) into `skills/<category>/<skill-name>/SKILL.md`. Fill in every required field. Author the procedural body using the structure that fits the skill type (ordered flow, step-by-step, decision tree, reference checklist). Move source citations to `references/sources.md` and output scaffolds to `assets/`. Do not add `README.md`, `CHANGELOG.md`, or `INSTALLATION.md` inside the skill directory (per ADR-001 / mgechev rule).
+- **Artifacts:** `SKILL.md`, `eval.yaml`, and any of `scripts/`, `references/`, `assets/` (flat one-level hierarchy) per Agent Skills Open Standard directory conventions.
 - **Gate:** Skill validates against the schema in ADR-001 (parent-dir matches `name`, kebab-case, description 1-1024 chars, all required `metadata` fields present). Initial `status: experimental`, `eval_score: "0.00"`, `security_status: pending-initial-review`.
 - **Progressive disclosure budget:** Discovery uses only `name` + `description` (~100 tokens). Activation loads full SKILL.md body (target <5000 tokens). Execution loads `scripts/`, `references/`, `assets/` on demand. Design accordingly.
 
