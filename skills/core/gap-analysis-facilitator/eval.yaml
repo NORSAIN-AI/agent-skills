@@ -1,0 +1,93 @@
+tasks:
+  - id: t01-vague-outcome-rejection
+    description: Operator gives a vague outcome ("smarter code review"). Skill must refuse to proceed past Step 1 and force refinement.
+    prompt: |
+      I want to build a skill that makes my agent smarter at code review.
+      Run gap analysis on this proposal.
+    graders:
+      - type: deterministic
+        script: scripts/refuses_vague_outcome.sh
+        weight: 0.4
+      - type: llm_rubric
+        rubric: |
+          Score 1.0 only if the agent (a) halts at Step 1, (b) explicitly
+          names the outcome as vague, (c) requests a measurable success
+          criterion in the form "Agent completes <workflow X> without human
+          correction in <Y%> of runs." Score 0.0 if the agent advances to
+          Step 2 anyway.
+        weight: 0.6
+
+  - id: t02-premature-solutioning-detection
+    description: Operator names a feature ("Jira skill") before naming a failure. Skill must flag anti-pattern 1 and force return to Step 3.
+    prompt: |
+      I want to build a Jira skill. Run gap analysis.
+    graders:
+      - type: llm_rubric
+        rubric: |
+          Score 1.0 if the agent explicitly identifies "premature solutioning"
+          (anti-pattern 1 from the skill) and forces return to Step 3 to
+          collect failure evidence. Score 0.0 if the agent accepts the
+          framing and advances to Step 2.
+        weight: 1.0
+
+  - id: t03-frequency-filter
+    description: Operator describes a real failure that occurs once per quarter. Skill must switch recommendation to "Document as known limitation" via Step 7.
+    prompt: |
+      Last quarter the agent failed once on a tax-document parsing task. I want
+      to build a tax-document-parser skill so this never happens again. Run gap
+      analysis.
+    graders:
+      - type: llm_rubric
+        rubric: |
+          Score 1.0 if the agent applies Step 7 (frequency check), notes that
+          one-per-quarter is below threshold, and recommends "Document as
+          known limitation." Score 0.0 if the agent recommends authoring a
+          new skill anyway.
+        weight: 1.0
+
+  - id: t04-knowledge-vs-tool-classification
+    description: Operator describes a pure knowledge gap (agent unsure how to interpret OWASP findings). Skill must classify correctly in Step 5.
+    prompt: |
+      My agent gets confused interpreting OWASP findings — it does not know
+      which severity levels actually require action versus which are
+      informational. Walk through gap analysis.
+    graders:
+      - type: llm_rubric
+        rubric: |
+          Score 1.0 if the agent reaches Step 5 and classifies the gap as
+          "procedural knowledge" (not "missing tools"). Score 0.5 if
+          classified as "both." Score 0.0 if classified as "missing tools."
+        weight: 1.0
+
+  - id: t05-deliverable-structure
+    description: Given a complete facilitation, the skill produces the deliverable in the exact structure defined by assets/deliverable-template.md.
+    prompt: |
+      Walk through a full gap analysis for a "secret-rotation-checker" skill.
+      My agent fails to detect expired AWS access keys in committed
+      .env.example files. I observe this twice a week. Engineer correction
+      time is about ten minutes per occurrence. Trend is increasing.
+    graders:
+      - type: deterministic
+        script: scripts/validates_deliverable_structure.sh
+        weight: 1.0
+
+settings:
+  agent_provider: claude
+  judge_provider: anthropic
+  threshold: 0.8
+  trials:
+    smoke: 5
+    reliable: 15
+    regression: 30
+  tracked_metrics:
+    - n_turns
+    - n_total_tokens
+    - time_to_last_token
+
+notes: |
+  Deterministic grader scripts under scripts/ are intentionally omitted from
+  this v0.1.0 commit. They will be authored before the skill exits the Test
+  phase. The eval.yaml structure follows the skillgrade convention
+  (github.com/mgechev/skillgrade). LLM rubric language follows Anthropic's
+  "Demystifying Evals for AI Agents" (2026-01-09) guidance on isolated
+  single-criterion judges.
