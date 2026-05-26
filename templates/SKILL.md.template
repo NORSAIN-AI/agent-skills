@@ -1,0 +1,74 @@
+---
+# Required by Agent Skills Open Standard (agentskills.io/specification)
+name: <kebab-case-name>                    # 1-64 chars, lowercase + digits + single hyphens. Must match parent directory.
+description: |                              # 1-1024 chars. Third-person, includes "Use when..." AND "Don't use for..."
+  <Procedural verb> <object>. Use when <trigger 1>, <trigger 2>, <trigger 3>.
+  Don't use for <anti-trigger 1>, <anti-trigger 2>, <anti-trigger 3>.
+
+# Optional by Agent Skills Open Standard
+license: MIT                                # SPDX identifier
+compatibility: |                            # Free text, max 500 chars
+  Requires <runtime>. Network access: <yes/no>. External tools: <list>.
+allowed-tools: <Tool1> <Tool2>              # Space-separated. Experimental Anthropic feature.
+
+# NORSAIN-AI extensions live inside metadata: (Agent Skills spec reserves this
+# block for arbitrary key-value extensions, preserving interoperability with
+# runtimes that ignore unknown fields). See docs/decisions/ADR-001.
+metadata:
+  version: "0.1.0"                          # Semver MAJOR.MINOR.PATCH
+  status: experimental                      # experimental | active | deprecated
+  lifecycle_phase: create                   # discover | create | test | govern | version | reuse | monitor | retire
+  category: core                            # core | tools | prompts | integrations
+  last_tested: YYYY-MM-DD                   # ISO-8601 date
+  eval_score: "0.00"                        # Pass rate from latest regression suite (0.00-1.00)
+  security_status: pending-initial-review   # passed | failed | pending-<reason> | exempt-<reason>
+  owners: <github-handle>                   # Comma-separated handles or NORSAIN agent IDs
+  cost_profile: low                         # low | medium | high
+  dependencies: []                          # Other skills or MCP servers required (by name)
+  primary_sources:                          # External references that ground this skill
+    - "https://..."
+---
+
+# <Skill Title in Imperative Form>
+
+<One paragraph stating WHAT the skill does. State the problem the procedure
+solves. Reference observed agent failure mode, not feature wishlist.>
+
+## Step 1: <Imperative verb> <object>
+
+1.  <Concrete instruction in imperative third-person ("Capture", "Reformulate", "Halt").>
+2.  <Gate condition that determines whether to advance.>
+3.  <Halt instruction if the gate fails.>
+
+## Step 2: <Next imperative>
+...
+
+## Anti-Patterns to Reject
+
+1.  **<Name>** — <Failure mode the agent must detect and refuse>. <Corrective action>.
+2.  ...
+
+## Error Handling
+
+*   **<Common failure state>:** <Recovery instruction>.
+*   **<Another failure state>:** <Recovery instruction>.
+
+## References
+
+*   Source citations: `references/sources.md`
+*   <Other reference file>: `references/<name>.md`
+*   Output template: `assets/<name>.md`
+
+# Authoring rules (delete this block before committing the skill)
+
+The following constraints are enforced by `tools/validate-skill-metadata.py`
+and by `~/projects/vendor/tooling/mgechev--skills-best-practices/skill/references/checklist.md`:
+
+- No `README.md`, `CHANGELOG.md`, or `INSTALLATION.md` inside the skill directory.
+- Only `scripts/`, `references/`, `assets/` as subdirectories. Flat hierarchy (one level deep).
+- All instructions in third-person imperative ("Extract", "Run", "Validate"). No "I", "me", "my", "we", "our", "you", "your".
+- SKILL.md under 500 lines. Move large schemas, examples, and rule sets to `references/` or `assets/`.
+- All file paths in SKILL.md use forward slashes regardless of host OS.
+- The `description` field includes both positive triggers ("Use when...") and negative triggers ("Don't use for...").
+- Every numbered step is a deterministic instruction with an explicit gate or exit condition.
+- `eval.yaml` lives at the skill root (not under `evals/`). Grader scripts live in `scripts/`.
