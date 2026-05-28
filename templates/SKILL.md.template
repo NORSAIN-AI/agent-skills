@@ -13,7 +13,7 @@ allowed-tools: <Tool1> <Tool2>              # Space-separated. Experimental Anth
 
 # NORSAIN-AI extensions live inside metadata: (Agent Skills spec reserves this
 # block for arbitrary key-value extensions, preserving interoperability with
-# runtimes that ignore unknown fields). See docs/decisions/ADR-001.
+# runtimes that ignore unknown fields). See governance/records/decisions/ADR-001.
 metadata:
   version: "0.1.0"                          # Semver MAJOR.MINOR.PATCH
   status: experimental                      # experimental | active | deprecated

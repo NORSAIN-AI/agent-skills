@@ -72,4 +72,4 @@
 
 ## Linked Decision Record
 
-<docs/decisions/ADR-XXX-<slug>.md if the recommendation triggers an ADR.>
+<governance/records/decisions/ADR-XXX-<slug>.md if the recommendation triggers an ADR.>

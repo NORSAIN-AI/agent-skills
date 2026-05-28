@@ -31,7 +31,7 @@
 1. Use `gap-analysis-facilitator` to identify need
 2. Use `skill-creator` or `prompt-architecting` to draft
 3. Copy `templates/SKILL.md.template` and fill in
-4. Add `tests/` and `examples/`
+4. Add `eval.yaml` (and `redteam.yaml` if applicable) and any `examples/`
 5. Open PR → CI runs lifecycle gates
 6. Get approval → merge → tag version
 7. Integrate into target agent (e.g. Orchestrator)
@@ -48,5 +48,5 @@
 - Primary AI-assistant: Grok
 - For urgent changes: open issue with label `lifecycle` or `security`
 
-**Last updated:** 2026-05-26
+**Last updated:** 2026-05-28
 **Status:** Active — all agents must comply
