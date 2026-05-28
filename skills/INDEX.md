@@ -1,10 +1,10 @@
 # Skill Registry
 
 **Repository:** NORSAIN-AI/agent-skills
-**Last updated:** 2026-05-26
-**Status:** Bootstrap — no skills registered yet
+**Last updated:** 2026-05-28
+**Status:** Active
 
-This index is the single discovery point for every skill in the repository. It is updated as part of the **Version & Package** phase of the lifecycle (see [`../setup/04-SKILL-LIFECYCLE.md`](../setup/04-SKILL-LIFECYCLE.md), phase 5).
+This index is the single discovery point for every skill in the repository. It is updated as part of Phase 5 (Version & Package) of the lifecycle per [ADR-005](../governance/records/decisions/ADR-005-skill-lifecycle-standard.md). The governance pointer for this register is at [`../governance/registers/skill-register.md`](../governance/registers/skill-register.md).
 
 ## Categories
 
@@ -17,7 +17,7 @@ This index is the single discovery point for every skill in the repository. It i
 
 ## How to register a new skill
 
-1. Follow phases 1–4 of [`../setup/04-SKILL-LIFECYCLE.md`](../setup/04-SKILL-LIFECYCLE.md).
+1. Follow phases 1–4 of [ADR-005](../governance/records/decisions/ADR-005-skill-lifecycle-standard.md).
 2. Place the skill at `skills/<category>/<skill-name>/SKILL.md`.
 3. Add a row to the table below.
 4. Open a PR — lifecycle gates must pass before merge (see [`../AGENTS.md`](../AGENTS.md)).
