@@ -1,7 +1,11 @@
 # Agent Skill Lifecycle
 
+> **Deprecated — 2026-05-28.** This document has been superseded by
+> [ADR-005](../governance/records/decisions/ADR-005-skill-lifecycle-standard.md).
+> It is retained for historical reference only. Do not update this file; update ADR-005 instead.
+
 **Project:** agent-skills
-**Version:** 1.1 | **Status:** Active
+**Version:** 1.1 | **Status:** Deprecated (superseded by ADR-005)
 **Last revised:** 2026-05-26
 **Owner:** Henrik (NORSAIN-AI)
 
