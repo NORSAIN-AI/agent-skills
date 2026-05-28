@@ -299,4 +299,4 @@ All future decisions will be recorded in `governance/records/decisions/` and cro
 
 *This document strictly adheres to the NORSAIN AI HLD Standard v1.0 and the HLD vs LLD Distinction. It contains no implementation details, class diagrams, method signatures, or low-level artifacts. All concrete structures, standards, and implementation waves are defined in supporting specifications.*
 
-**End of High-Level Design**
+End of High-Level Design

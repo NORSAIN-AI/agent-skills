@@ -34,29 +34,34 @@ Smoke eval and red-team gates are active once the first skill reaches `lifecycle
 
 The reviewer (human or trusted agent) must verify each item and record the outcome as a PR comment or review body before approving:
 
-**Justification**
+#### Justification
+
 - [ ] A gap-analysis deliverable exists in `discover/` and confirms no existing skill overlaps.
 - [ ] At least one concrete agent failure mode is cited.
 
-**Structure**
+#### Structure
+
 - [ ] `name` matches parent directory name (kebab-case).
 - [ ] `description` contains both positive and negative triggers in third-person imperative.
 - [ ] No `README.md`, `CHANGELOG.md`, `INSTALLATION.md` in skill directory.
 - [ ] Only `scripts/`, `references/`, `assets/` as subdirectories (flat, one level).
 - [ ] `SKILL.md` is under 500 lines.
 
-**Body quality**
+#### Body quality
+
 - [ ] Every step has a deterministic instruction and an explicit gate or exit condition.
 - [ ] Anti-patterns section lists at least two failure modes with corrective actions.
 - [ ] Error handling section lists at least two failure states with recovery instructions.
 - [ ] No first- or second-person pronouns in the SKILL.md body.
 
-**Safety**
+#### Safety
+
 - [ ] `metadata.security_status` reflects the actual security review state (not prematurely set to `passed`).
 - [ ] Skills that consume external input have a `redteam.yaml`.
 - [ ] No instructions that bypass permissions, expose secrets, execute destructive changes without approval, or approve their own high-risk changes.
 
-**Evals**
+#### Evals
+
 - [ ] `eval.yaml` exists at the skill root with at least 20 tasks drawn from real failures.
 - [ ] Each task has a reference solution.
 - [ ] `metadata.eval_score` and `metadata.last_tested` reflect actual eval run results (not aspirations).
