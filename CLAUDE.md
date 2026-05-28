@@ -3,7 +3,7 @@
 ## Project Context
 
 This repository is the **single source of truth** for all reusable AI agent skills in the NORSAIN-AI ecosystem.
-It implements the complete **Agent Skill Lifecycle** (discover → create → test → govern → reuse → monitor → retire) as defined in `setup/04-SKILL-LIFECYCLE.md`.
+It implements the complete **Agent Skill Lifecycle** (discover → create → test → govern → reuse → monitor → retire) as defined in `governance/records/decisions/ADR-005-skill-lifecycle-standard.md`.
 
 Primary technology: Markdown (SKILL.md + docs) + optional Python. Environment: WSL2 + Git + Claude Code / Grok Build CLI agents.
 
@@ -11,7 +11,7 @@ The goal is ultra-lean, high-leverage, secure, and fully traceable skills that p
 
 ## Operating Contract
 
-- Always follow the Agent Skill Lifecycle defined in `setup/04-SKILL-LIFECYCLE.md` and `AGENTS.md`.
+- Always follow the Agent Skill Lifecycle defined in `governance/records/decisions/ADR-005-skill-lifecycle-standard.md` and `AGENTS.md`.
 - Never create ad-hoc skills or prompts outside this repository structure.
 - Before creating or modifying any skill:
   1. Run gap analysis or check existing skills in `skills/`
@@ -57,7 +57,11 @@ Before opening a PR, run locally:
 - Skill creation & template: `templates/SKILL.md.template`
 - Skill structure rules (no README in skill dirs; only `scripts/`, `references/`, `assets/`; `eval.yaml` at skill root; third-person imperative voice in SKILL.md): `governance/records/decisions/ADR-001-skill-metadata-schema.md`
 - Evals architecture (skillgrade primary, Promptfoo red-team, 0.8 threshold): `governance/records/decisions/ADR-002-evals-architecture.md`
-- Full lifecycle process: `setup/04-SKILL-LIFECYCLE.md`
+- Skill authoring process (five-stage, failure-evidence-first): `governance/records/decisions/ADR-003-skill-authoring-standard.md`
+- Skill review process (two-layer gate, APPROVE/REWORK/REJECT outcomes): `governance/records/decisions/ADR-004-skill-review-standard.md`
+- Full lifecycle process (eight phases and gates): `governance/records/decisions/ADR-005-skill-lifecycle-standard.md`
+- All ADRs indexed: `governance/registers/decision-register.md`
+- Skill registry: `skills/INDEX.md` (governance pointer: `governance/registers/skill-register.md`)
 - Cross-agent rules: `AGENTS.md` (import this in every session)
 - Decision records: use `writing-decision-records` skill
 - Gap analysis: use `skills/core/gap-analysis-facilitator/SKILL.md`
@@ -65,9 +69,9 @@ Before opening a PR, run locally:
 
 ## Maintenance Notes
 
-Review and update `CLAUDE.md`, `AGENTS.md`, and `setup/04-SKILL-LIFECYCLE.md` after any major change to the lifecycle, template, or governance process.
+Review and update `CLAUDE.md`, `AGENTS.md`, and the relevant ADR under `governance/records/decisions/` after any major change to the lifecycle, template, or governance process. `setup/04-SKILL-LIFECYCLE.md` is deprecated; do not update it.
 
 @AGENTS.md
 
-**Last reviewed:** 2026-05-26  
+**Last reviewed:** 2026-05-28
 **Status:** Active — all agents and human contributors must comply.
