@@ -21,7 +21,7 @@ The goal is ultra-lean, high-leverage, secure, and fully traceable skills that p
 - Inspect existing patterns in `skills/`, `templates/`, and `~/projects/vendor/tooling/mgechev--skills-best-practices/skill/` before proposing changes.
 - Keep every change strictly scoped to the requested task.
 - Never declare work complete until verification commands (lint, eval, security scan) have succeeded or been explicitly skipped with documented reason.
-- All significant decisions must be recorded in `docs/decisions/` (use writing-decision-records skill).
+- All significant decisions must be recorded in `governance/records/decisions/` (use writing-decision-records skill).
 
 ## Common Commands
 
@@ -55,8 +55,8 @@ Before opening a PR, run locally:
 ## Rule Index (Modular Guidance)
 
 - Skill creation & template: `templates/SKILL.md.template`
-- Skill structure rules (no README in skill dirs; only `scripts/`, `references/`, `assets/`; `eval.yaml` at skill root; third-person imperative voice in SKILL.md): `docs/decisions/ADR-001-skill-metadata-schema.md`
-- Evals architecture (skillgrade primary, Promptfoo red-team, 0.8 threshold): `docs/decisions/ADR-002-evals-architecture.md`
+- Skill structure rules (no README in skill dirs; only `scripts/`, `references/`, `assets/`; `eval.yaml` at skill root; third-person imperative voice in SKILL.md): `governance/records/decisions/ADR-001-skill-metadata-schema.md`
+- Evals architecture (skillgrade primary, Promptfoo red-team, 0.8 threshold): `governance/records/decisions/ADR-002-evals-architecture.md`
 - Full lifecycle process: `setup/04-SKILL-LIFECYCLE.md`
 - Cross-agent rules: `AGENTS.md` (import this in every session)
 - Decision records: use `writing-decision-records` skill

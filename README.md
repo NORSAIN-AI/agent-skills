@@ -79,8 +79,8 @@ After merge:
 - Required SKILL.md metadata: `version`, `status`, `lifecycle_phase`, `last_tested`, `eval_score`, `security_status`, `owners`
 - Central skill registry at [`skills/INDEX.md`](skills/INDEX.md)
 - CI gates: markdown lint + gitleaks secret scan, pinned action versions, read-only token
-- Diátaxis documentation layout under `docs/` (tutorials, how-to, reference, explanation, decisions)
-- Decision Records for every significant change, recorded under `docs/decisions/`
+- Diátaxis documentation layout under `docs/` (tutorials, how-to, reference, explanation)
+- Decision Records for every significant change, recorded under `governance/records/decisions/`
 - Initiation history preserved under `setup/` (problem framing, project briefing, master checklist, lifecycle)
 - Zero-secret repository: enforced via `.gitignore` and gitleaks
 
@@ -121,7 +121,7 @@ Before opening a PR, you must:
 - Have read [`setup/04-SKILL-LIFECYCLE.md`](setup/04-SKILL-LIFECYCLE.md) end to end
 - Use [`templates/SKILL.md.template`](templates/) (when present) for any new skill — never invent a structure
 - Run the local gates from the "Building" section above
-- Record significant decisions under `docs/decisions/` using the `writing-decision-records` skill
+- Record significant decisions under `governance/records/decisions/` using the `writing-decision-records` skill
 
 AI agents must additionally comply with [`AGENTS.md`](AGENTS.md). Human contributors working through Claude Code sessions must additionally comply with [`CLAUDE.md`](CLAUDE.md).
 

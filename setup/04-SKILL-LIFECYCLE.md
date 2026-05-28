@@ -7,7 +7,7 @@
 
 ## Purpose
 
-Defines the governed lifecycle every skill in this repository must follow. The lifecycle aligns with the Agent Skills Open Standard ([agentskills.io](https://agentskills.io), Anthropic, December 2025) for interoperability and layers NORSAIN-AI governance on top via the `metadata:` extension surface (see [ADR-001](../docs/decisions/ADR-001-skill-metadata-schema.md)).
+Defines the governed lifecycle every skill in this repository must follow. The lifecycle aligns with the Agent Skills Open Standard ([agentskills.io](https://agentskills.io), Anthropic, December 2025) for interoperability and layers NORSAIN-AI governance on top via the `metadata:` extension surface (see [ADR-001](../governance/records/decisions/ADR-001-skill-metadata-schema.md)).
 
 ## Lifecycle phases
 
@@ -31,7 +31,7 @@ Defines the governed lifecycle every skill in this repository must follow. The l
 - **Activities:** Author `eval.yaml` at the skill root in skillgrade format. Tasks drawn from real failures, 20-50 per skill at first commit, each with reference solution. Layer graders: deterministic shell scripts under `scripts/` for binary correctness, LLM rubric for qualitative process. Isolated single-criterion judges to avoid position / verbosity / self-enhancement bias. Track `n_turns`, `n_total_tokens`, `time_to_last_token` for cost and latency baselines.
 - **Security layer:** For skills consuming external input, also author `redteam.yaml` at the skill root for Promptfoo red-team. Minimum coverage: prompt-injection, jailbreak, indirect-prompt-injection-via-skill-file. Multi-turn adaptive probing required (see SkillAttack paper, arxiv:2604.04989, April 2026).
 - **Artifacts:** `eval.yaml`, optionally `redteam.yaml`, deterministic graders under `scripts/`.
-- **Gate:** `skillgrade --regression --ci --threshold=0.8` passes. Promptfoo red-team has zero critical findings. Full architecture in [ADR-002](../docs/decisions/ADR-002-evals-architecture.md).
+- **Gate:** `skillgrade --regression --ci --threshold=0.8` passes. Promptfoo red-team has zero critical findings. Full architecture in [ADR-002](../governance/records/decisions/ADR-002-evals-architecture.md).
 - **Metrics:** `pass@k` for capability headroom, `pass^k` for regression suites targeting consistency.
 
 ### 4. Govern
@@ -67,7 +67,7 @@ Defines the governed lifecycle every skill in this repository must follow. The l
 
 ## Lifecycle metadata in SKILL.md
 
-Authoritative schema in [`../templates/SKILL.md.template`](../templates/SKILL.md.template). All NORSAIN-specific fields live inside the `metadata:` block per [ADR-001](../docs/decisions/ADR-001-skill-metadata-schema.md). Top-level frontmatter matches the Agent Skills Open Standard exactly.
+Authoritative schema in [`../templates/SKILL.md.template`](../templates/SKILL.md.template). All NORSAIN-specific fields live inside the `metadata:` block per [ADR-001](../governance/records/decisions/ADR-001-skill-metadata-schema.md). Top-level frontmatter matches the Agent Skills Open Standard exactly.
 
 ## Automation and tooling
 
@@ -79,7 +79,7 @@ Authoritative schema in [`../templates/SKILL.md.template`](../templates/SKILL.md
 ## Governance
 
 - All phase transitions require their named gate.
-- Every significant decision is recorded as an ADR under `docs/decisions/`.
+- Every significant decision is recorded as an ADR under `governance/records/decisions/`.
 - Quarterly lifecycle audit by owner: count skills per phase, identify stalled skills, retire dead ones.
 
 ## Source log
