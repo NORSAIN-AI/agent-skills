@@ -21,9 +21,7 @@ A **skill** is a reference guide for proven techniques, patterns, or tools. Skil
 - [Quick Start](#quick-start)
 - [Mode Dispatcher](#mode-dispatcher)
 - [Workflow Selection (within Mode B)](#workflow-selection-within-mode-b)
-- [The Five Quality Decisions](#the-five-quality-decisions)
 - [Tier Classification and TDD Rigor](#tier-classification-and-tdd-rigor)
-- [Surface Matrix](#surface-matrix)
 - [References](#references)
 - [Workflows](#workflows)
 - [Assets](#assets)
@@ -230,7 +228,6 @@ It is not chosen via the Mode Dispatcher — it is invoked automatically as the 
 `brainstorming` and `outlining` do not produce files on disk and do not chain to `final-review` — they hand off to the next workflow in the Mode B chain instead.
  
 Mode C splitting workflow, Mode B extracting workflow, and additional quality workflows (auditing, evaluating) are planned for Phase 2 and Phase 3.
- 
 
 ## Assets
  
