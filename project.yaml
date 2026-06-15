@@ -1,0 +1,12 @@
+schema_version: 1
+id: agent-skills
+title: Agent Skills
+scope: own
+status: active
+owner: NORSAIN AI
+sensitivity: internal
+depends_on: []
+traversal:
+  priority: normal
+  include: []
+  exclude: []

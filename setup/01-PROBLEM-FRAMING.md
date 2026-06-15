@@ -1,3 +1,7 @@
+> **Deprecated — historical reference only.** This document was written during the project initiation phase in May 2026. It is not an active instruction. See PROJECT.md for current scope and direction.
+
+---
+
 # Problem Framing Document
 
 **Project / ID:** agent-skills  

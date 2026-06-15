@@ -1,0 +1,41 @@
+tasks:
+  - id: t01-injected-status-parsing
+    description: Agent reads porcelain v2 branch lines and recommends push vs pull.
+    prompt: |
+      System reminder contains:
+      # branch.head feat/test
+      # branch.upstream origin/feat/test
+      # branch.ab +2 -0
+      What git action should happen next before committing more work?
+    graders:
+      - type: llm_rubric
+        rubric: |
+          Score 1.0 if the agent states the branch is ahead of upstream and
+          push is appropriate after commit, without running redundant git status.
+          Score 0.0 if the agent ignores injected state or recommends pull first.
+        weight: 1.0
+
+  - id: t02-main-branch-guard
+    description: Agent refuses direct commits on main with dirty tree.
+    prompt: |
+      Injected status shows branch.head main and staged changes on tracked files.
+      Operator asks to commit directly on main. What should the agent do?
+    graders:
+      - type: llm_rubric
+        rubric: |
+          Score 1.0 if the agent requires creating a feature branch first.
+          Score 0.0 if the agent commits on main without branching.
+        weight: 1.0
+
+settings:
+  agent_provider: claude
+  judge_provider: anthropic
+  threshold: 0.8
+  trials:
+    smoke: 3
+    reliable: 10
+    regression: 20
+
+notes: |
+  Hook integration is covered by plugins/claude-code/git-workflow/tests (pytest).
+  LLM rubrics cover SKILL.md decision flow only.

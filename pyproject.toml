@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-skills"
+version = "0.1.0"
+requires-python = ">=3.11"
+description = "NORSAIN agent skills repository (skills + Claude Code plugin packs)"
+readme = "README.md"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["plugins/claude-code/git-workflow/tests"]
+addopts = "-ra -q"
+
+[tool.hatch.build.targets.wheel]
+packages = ["plugins/claude-code/git-workflow/hooks"]
