@@ -1,0 +1,9 @@
+{
+  "name": "git-workflow",
+  "version": "0.1.0",
+  "description": "Claude Code plugin: injects fresh git state each turn. Skill source: skills/integrations/git-workflow in agent-skills.",
+  "author": {
+    "name": "NORSAIN AI",
+    "email": "hs@norsain.com"
+  }
+}

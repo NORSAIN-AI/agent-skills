@@ -7,7 +7,7 @@ doc-type: component-overview
 
 **Component:** plugins/
 **HLD reference:** [HLD-AGENT-SKILLS-002](../docs/reference/HLD-agent-skills-repository.md), section 5
-**Status:** Placeholder — Wave 1 skeleton only
+**Status:** Active — `claude-code/git-workflow` is the first production pack
 
 This directory contains runtime-specific packaging structures. Plugins are **derived, read-only distribution artifacts** — they package approved skills from `skills/` for consumption by a specific agent runtime. They are never the source of truth for skill content.
 
@@ -19,12 +19,17 @@ Skills Before Plugins: the authoritative skill definition always lives in `skill
 
 ```
 plugins/
-└── claude-code/     # Claude Code plugin pack (future: generated from skills/)
+└── claude-code/
+    └── git-workflow/   # Hooks + tests; skill source in skills/integrations/git-workflow/
 ```
 
-## Status
+## Installed packs
 
-`plugins/claude-code/` is a placeholder. The generation mechanism and pack format will be defined in a future ADR once the first set of active skills (Wave 2) are ready for distribution.
+| Pack | Skill source | Install runbook |
+|------|--------------|-----------------|
+| `claude-code/git-workflow` | `skills/integrations/git-workflow/` | [git-workflow-plugin.md](../docs/runbooks/git-workflow-plugin.md) |
+
+Future packs may be generated from `skills/`; git-workflow was migrated from the retired `git-workflow-skill` repo (ADR-0003).
 
 ## Trust level
 

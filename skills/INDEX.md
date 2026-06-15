@@ -1,29 +1,20 @@
-# Skill Registry
+# Skill Index
 
-**Repository:** NORSAIN-AI/agent-skills
-**Last updated:** 2026-05-28
-**Status:** Active
+Lists every skill in the repository. Update this file when a skill is added, renamed, or changes status.
 
-This index is the single discovery point for every skill in the repository. It is updated as part of Phase 5 (Version & Package) of the lifecycle per [ADR-005](../governance/records/decisions/ADR-005-skill-lifecycle-standard.md). The governance pointer for this register is at [`../governance/registers/skill-register.md`](../governance/registers/skill-register.md).
+## How to add a skill
 
-## Categories
-
-| Category | Path | Purpose | Skill count |
-|----------|------|---------|-------------|
-| Core | `skills/core/` | Cross-cutting meta-skills (skill creation, gap analysis, decision records) | 1 |
-| Tools | `skills/tools/` | Concrete tool wrappers and integrations | 0 |
-| Prompts | `skills/prompts/` | Reusable prompt templates and architecting helpers | 0 |
-| Integrations | `skills/integrations/` | Skills that bridge into external systems (GitHub, MCP, cloud APIs) | 0 |
-
-## How to register a new skill
-
-1. Follow phases 1–4 of [ADR-005](../governance/records/decisions/ADR-005-skill-lifecycle-standard.md).
-2. Place the skill at `skills/<category>/<skill-name>/SKILL.md`.
+1. Create a folder at `skills/<category>/<skill-name>/`.
+2. Add a `SKILL.md` inside it.
 3. Add a row to the table below.
-4. Open a PR — lifecycle gates must pass before merge (see [`../AGENTS.md`](../AGENTS.md)).
 
-## Registered skills
+## Skills
 
-| Name | Category | Path | Version | Status | Phase | Last tested | Eval score |
-|------|----------|------|---------|--------|-------|-------------|-----------|
-| gap-analysis-facilitator | core | [`core/gap-analysis-facilitator/`](core/gap-analysis-facilitator/) | 0.1.0 | experimental | create | 2026-05-26 | unmeasured |
+| Name | Path | Status | Purpose |
+| --- | --- | --- | --- |
+| gap-analysis-facilitator | `skills/core/gap-analysis-facilitator/` | draft | Helps identify capability gaps before deciding whether to author a new skill. |
+| git-workflow | `skills/integrations/git-workflow/` | mature | Guides git operations using injected porcelain state. |
+
+## Status values
+
+Defined in [`PROJECT.md`](../PROJECT.md) under "Skill Status Values".
