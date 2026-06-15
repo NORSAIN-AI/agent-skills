@@ -97,7 +97,9 @@ def test_stop_hook_exits_silently_when_no_baseline(tmp_git_repo, tmp_path):
     assert r.stderr.strip() == ""
 
 
-def test_stop_hook_rewakes_when_new_commit(tmp_git_repo, tmp_path):
+def test_stop_hook_reports_but_passes_on_new_commit(tmp_git_repo, tmp_path):
+    """A new commit leaves a clean tree: the hook reports it to the transcript
+    but must not block stopping. Only an uncommitted (dirty) tree blocks."""
     import subprocess as sp
     baseline = sp.run(
         ["git", "rev-parse", "HEAD"], cwd=str(tmp_git_repo),
@@ -118,5 +120,29 @@ def test_stop_hook_rewakes_when_new_commit(tmp_git_repo, tmp_path):
         "stop_hook_active": False,
     }
     r = run_hook("stop_hook.py", payload, tmp_state_dir=tmp_path)
-    assert r.returncode == 2
+    assert r.returncode == 0
     assert "claude change" in r.stderr or "new.txt" in r.stderr
+
+
+def test_stop_hook_blocks_on_uncommitted_changes(tmp_git_repo, tmp_path):
+    """An uncommitted (dirty) working tree blocks stopping with exit code 2."""
+    import subprocess as sp
+    baseline = sp.run(
+        ["git", "rev-parse", "HEAD"], cwd=str(tmp_git_repo),
+        capture_output=True, text=True
+    ).stdout.strip()
+
+    state_path = tmp_path / "state_stop4.json"
+    state_path.write_text(json.dumps({"baseline_sha": baseline, "cwd": str(tmp_git_repo)}))
+
+    (tmp_git_repo / "dirty.txt").write_text("uncommitted work")
+
+    payload = {
+        "hook_event_name": "Stop",
+        "session_id": "stop4",
+        "cwd": str(tmp_git_repo),
+        "stop_hook_active": False,
+    }
+    r = run_hook("stop_hook.py", payload, tmp_state_dir=tmp_path)
+    assert r.returncode == 2
+    assert "dirty.txt" in r.stderr
