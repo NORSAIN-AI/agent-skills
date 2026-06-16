@@ -48,7 +48,7 @@ deprecated
 
 ## Relationship To Plugin Repo
 
-agent-skills develops reusable skills.
+claude-code-skills develops reusable skills.
 
 The separate Claude Code plugin repo packages plugins.
 

@@ -16,7 +16,7 @@
 ### 1. Skill symlink
 
 ```bash
-ln -sfn /home/hs/workspace/work/own/agent-skills/skills/integrations/git-workflow \
+ln -sfn /home/hs/workspace/work/own/claude-code-skills/skills/integrations/git-workflow \
   ~/.claude/skills/git-workflow
 ```
 
@@ -25,7 +25,7 @@ ln -sfn /home/hs/workspace/work/own/agent-skills/skills/integrations/git-workflo
 Point each hook command at the plugin hooks directory:
 
 ```text
-/home/hs/workspace/work/own/agent-skills/plugins/claude-code/git-workflow/hooks/<script>.py
+/home/hs/workspace/work/own/claude-code-skills/plugins/claude-code/git-workflow/hooks/<script>.py
 ```
 
 Or load via Claude Code plugin manifest at `plugins/claude-code/git-workflow/.claude-plugin/` when using plugin install.
@@ -33,7 +33,7 @@ Or load via Claude Code plugin manifest at `plugins/claude-code/git-workflow/.cl
 ### 3. Verify
 
 ```bash
-cd /home/hs/workspace/work/own/agent-skills
+cd /home/hs/workspace/work/own/claude-code-skills
 python3 -m pytest plugins/claude-code/git-workflow/tests
 ```
 

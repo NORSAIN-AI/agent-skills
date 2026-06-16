@@ -1,3 +1,3 @@
-# Project: agent-skills
+# Project: claude-code-skills
 
 @CLAUDE.md

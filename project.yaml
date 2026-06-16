@@ -1,6 +1,6 @@
 schema_version: 1
-id: agent-skills
-title: Agent Skills
+id: claude-code-skills
+title: Claude Code Skills
 scope: own
 status: active
 owner: NORSAIN AI

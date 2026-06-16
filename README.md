@@ -1,4 +1,4 @@
-# agent-skills
+# claude-code-skills
 
 A working repository for discovering, drafting, reviewing, and maturing reusable agent skills.
 

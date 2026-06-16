@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "agent-skills"
+name = "claude-code-skills"
 version = "0.1.0"
 requires-python = ">=3.11"
 description = "NORSAIN agent skills repository (skills + Claude Code plugin packs)"
